@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Hari Raya Idul Adha 1447 H</title>
+  <meta name="description" content="Ucapan Selamat Hari Raya Idul Adha 1447 Hijriyah. Semoga ibadah qurban kita diterima Allah SWT." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --emerald-deep:  #0A4D28;
+      --emerald-mid:   #0D6635;
+      --emerald-light: #14853F;
+      --gold-1: #FFD700;
+      --gold-2: #FFA500;
+      --gold-3: #B8860B;
+      --gold-4: #FFFACD;
+      --gold-5: #DAA520;
+    }
+
+    html {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      width: 100%;
+      height: auto;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background-color: var(--emerald-deep);
+      font-family: 'Cinzel', serif;
+      position: relative;
+    }
+
+    /* ===== ISLAMIC GEOMETRIC BACKGROUND ===== */
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-color: var(--emerald-deep);
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(20,133,63,0.3) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(13,102,53,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 60% 80%, rgba(10,77,40,0.4) 0%, transparent 50%);
+    }
+
+    .bg-pattern::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='rgba(212,175,55,0.07)' stroke-width='0.8'%3E%3Cpolygon points='40,4 52,16 68,16 68,32 52,44 40,56 28,44 12,32 12,16 28,16'/%3E%3Cpolygon points='40,12 49,21 61,21 61,31 49,40 40,49 31,40 19,31 19,21 31,21'/%3E%3Cline x1='40' y1='4' x2='40' y2='56'/%3E%3Cline x1='12' y1='16' x2='68' y2='44'/%3E%3Cline x1='68' y1='16' x2='12' y2='44'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+      opacity: 1;
+    }
+
+    /* ===== PARTICLE CANVAS (DUST) ===== */
+    #dust-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* ===== ANIMAL LAYER ===== */
+    #animal-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .animal-wrap {
+      position: absolute;
+      cursor: none;
+      pointer-events: none;
+      will-change: transform;
+      transition: filter 0.3s;
+    }
+
+    .animal-wrap svg {
+      display: block;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.55));
+      transition: transform 0.15s;
+    }
+
+    .animal-wrap.fleeing svg {
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.55)) drop-shadow(0 0 10px rgba(255,200,100,0.3));
+    }
+
+    /* ===== FOREGROUND HERO ===== */
+    #hero {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    /* ===== GOLD METAL TEXT ===== */
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      background: linear-gradient(180deg, #fff8dc 0%, var(--gold-1) 30%, var(--gold-5) 55%, var(--gold-2) 75%, var(--gold-3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      filter: drop-shadow(0 0 20px rgba(255,215,0,0.8)) drop-shadow(0 2px 6px rgba(0,0,0,0.9));
+      margin-bottom: 16px;
+      letter-spacing: 4px;
+      animation: fadeDown 1.2s ease both;
+    }
+
+    .tagline-sm {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.65rem, 2vw, 0.9rem);
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(255,215,0,0.65);
+      margin-bottom: 28px;
+      animation: fadeDown 1.4s ease both;
+    }
+
+    .gold-divider {
+      width: min(320px, 80vw);
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-1), var(--gold-5), var(--gold-1), transparent);
+      border-radius: 2px;
+      margin: 0 auto 32px;
+      animation: fadeIn 1.8s ease both;
+      box-shadow: 0 0 12px rgba(255,215,0,0.5);
+    }
+
+    .main-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 7vw, 6rem);
+      line-height: 1.1;
+      background: linear-gradient(180deg,
+        #fffde0 0%,
+        #ffd700 20%,
+        #ffb700 40%,
+        #daa520 60%,
+        #b8860b 78%,
+        #ffd700 90%,
+        #fffde0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter:
+        drop-shadow(0 0 35px rgba(255,215,0,0.9))
+        drop-shadow(0 0 70px rgba(255,180,0,0.5))
+        drop-shadow(0 4px 10px rgba(0,0,0,1));
+      animation: fadeUp 1s ease both, shimmer 4s ease-in-out 2s infinite alternate;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle-year {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 3.5vw, 2rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffd700, #fff8dc, #daa520);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 12px rgba(255,215,0,0.7));
+      animation: fadeUp 1.2s ease both;
+      letter-spacing: 6px;
+      margin-bottom: 36px;
+    }
+
+    .message-box {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 28px 36px;
+      background: rgba(10,50,25,0.72);
+      border: 1px solid rgba(255,215,0,0.25);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow:
+        0 0 0 1px rgba(255,215,0,0.08),
+        0 8px 40px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,215,0,0.15);
+      animation: fadeUp 1.6s ease both;
+      pointer-events: all;
+    }
+
+    .message-box p {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      line-height: 1.9;
+      color: rgba(255,245,200,0.9);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    }
+
+    .message-box .highlight {
+      color: var(--gold-1);
+      font-weight: 700;
+    }
+
+    .footer-caption {
+      margin-top: 40px;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.6rem, 1.6vw, 0.78rem);
+      letter-spacing: 4px;
+      color: rgba(255,215,0,0.4);
+      text-transform: uppercase;
+      animation: fadeIn 2.4s ease both;
+    }
+
+    /* ===== LANTERN DECORATIONS ===== */
+    .lanterns {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 4;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 5vw;
+    }
+
+    .lantern {
+      width: 28px;
+      animation: lanternSway 3s ease-in-out infinite;
+      transform-origin: top center;
+      opacity: 0.7;
+    }
+
+    .lantern:nth-child(2) { animation-delay: -1s; }
+    .lantern:nth-child(3) { animation-delay: -2s; }
+    .lantern:nth-child(4) { animation-delay: -0.5s; }
+
+    /* ===== STAR PARTICLES ===== */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      background: rgba(255,215,0,0.6);
+      border-radius: 50%;
+      animation: twinkle var(--dur) ease-in-out infinite;
+      animation-delay: var(--delay);
+    }
+
+    /* ===== KEYFRAMES ===== */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes shimmer {
+      0%   { filter: drop-shadow(0 0 30px rgba(255,215,0,0.9)) drop-shadow(0 4px 10px rgba(0,0,0,1)); }
+      100% { filter: drop-shadow(0 0 60px rgba(255,215,0,1))   drop-shadow(0 0 100px rgba(255,180,0,0.6)) drop-shadow(0 4px 10px rgba(0,0,0,1)); }
+    }
+    @keyframes lanternSway {
+      0%,100% { transform: rotate(-10deg); }
+      50%      { transform: rotate(10deg);  }
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: 0.2; transform: scale(1);   }
+      50%      { opacity: 0.9; transform: scale(1.5); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .message-box { padding: 20px 18px; }
+      .lantern { width: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background pattern -->
+<div class="bg-pattern"></div>
+
+<!-- Twinkling stars -->
+<div class="stars" id="stars-layer"></div>
+
+<!-- Dust particle canvas -->
+<canvas id="dust-canvas"></canvas>
+
+<!-- Lanterns -->
+<div class="lanterns">
+  <!-- Lantern SVG x4 -->
+  <svg class="lantern" viewBox="0 0 28 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="14" y1="0" x2="14" y2="8" stroke="#daa520" stroke-width="1.5"/>
+    <rect x="5" y="8" width="18" height="4" rx="2" fill="#b8860b"/>
+    <ellipse cx="14" cy="32" rx="9" ry="16" fill="url(#lg1)" opacity="0.9"/>
+    <rect x="5" y="44" width="18" height="4" rx="2" fill="#b8860b"/>
+    <ellipse cx="14" cy="58" rx="3" ry="2" fill="#daa520" opacity="0.7"/>
+    <defs>
+      <radialGradient id="lg1" cx="50%" cy="40%" r="55%">
+        <stop offset="0%" stop-color="#ffe066"/>
+        <stop offset="60%" stop-color="#ffa500"/>
+        <stop offset="100%" stop-color="#7a3e00"/>
+      </radialGradient>
+    </defs>
+  </svg>
+  <svg class="lantern" viewBox="0 0 28 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="14" y1="0" x2="14" y2="8" stroke="#daa520" stroke-width="1.5"/>
+    <rect x="5" y="8" width="18" height="4" rx="2" fill="#b8860b"/>
+    <ellipse cx="14" cy="32" rx="9" ry="16" fill="url(#lg2)" opacity="0.9"/>
+    <rect x="5" y="44" width="18" height="4" rx="2" fill="#b8860b"/>
+    <ellipse cx="14" cy="58" rx="3" ry="2" fill="#daa520" opacity="0.7"/>
+    <defs>
+      <radialGradient id="lg2" cx="50%" cy="40%" r="55%">
+        <stop offset="0%" stop-color="#ffe066"/>
+        <stop offset="60%" stop-color="#ffa500"/>
+        <stop offset="100%" stop-color="#7a3e00"/>
+      </radialGradient>
+    </defs>
+  </svg>
+  <svg class="lantern" viewBox="0 0 28 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="14" y1="0" x2="14" y2="8" stroke="#daa520" stroke-width="1.5"/>
+    <rect x="5" y="8" width="18" height="4" rx="2" fill="#b8860b"/>
+    <ellipse cx="14" cy="32" rx="9" ry="16" fill="url(#lg3)" opacity="0.9"/>
+    <rect x="5" y="44" width="18" height="4" rx="2" fill="#b8860b"/>
+    <ellipse cx="14" cy="58" rx="3" ry="2" fill="#daa520" opacity="0.7"/>
+    <defs>
+      <radialGradient id="lg3" cx="50%" cy="40%" r="55%">
+        <stop offset="0%" stop-color="#ffe066"/>
+        <stop offset="60%" stop-color="#ffa500"/>
+        <stop offset="100%" stop-color="#7a3e00"/>
+      </radialGradient>
+    </defs>
+  </svg>
+  <svg class="lantern" viewBox="0 0 28 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="14" y1="0" x2="14" y2="8" stroke="#daa520" stroke-width="1.5"/>
+    <rect x="5" y="8" width="18" height="4" rx="2" fill="#b8860b"/>
+    <ellipse cx="14" cy="32" rx="9" ry="16" fill="url(#lg4)" opacity="0.9"/>
+    <rect x="5" y="44" width="18" height="4" rx="2" fill="#b8860b"/>
+    <ellipse cx="14" cy="58" rx="3" ry="2" fill="#daa520" opacity="0.7"/>
+    <defs>
+      <radialGradient id="lg4" cx="50%" cy="40%" r="55%">
+        <stop offset="0%" stop-color="#ffe066"/>
+        <stop offset="60%" stop-color="#ffa500"/>
+        <stop offset="100%" stop-color="#7a3e00"/>
+      </radialGradient>
+    </defs>
+  </svg>
+</div>
+
+<!-- Animal background layer -->
+<div id="animal-layer">
+
+  <!-- ====== GOAT / KAMBING ====== -->
+  <div class="animal-wrap" id="animal-goat" data-index="0">
+    <svg width="160" height="140" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="goatBody" cx="45%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#f0e6d0"/>
+          <stop offset="50%" stop-color="#c8b898"/>
+          <stop offset="100%" stop-color="#8a7055"/>
+        </radialGradient>
+        <radialGradient id="goatHead" cx="40%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#e8dac0"/>
+          <stop offset="60%" stop-color="#c0a878"/>
+          <stop offset="100%" stop-color="#806045"/>
+        </radialGradient>
+        <filter id="goatShadow">
+          <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="rgba(0,0,0,0.5)"/>
+        </filter>
+        <linearGradient id="goatLeg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#b0987a"/>
+          <stop offset="100%" stop-color="#6a5035"/>
+        </linearGradient>
+        <linearGradient id="goatHorn" x1="0%" y1="100%" x2="50%" y2="0%">
+          <stop offset="0%" stop-color="#8a7055"/>
+          <stop offset="100%" stop-color="#c8b080"/>
+        </linearGradient>
+      </defs>
+      <!-- Body -->
+      <ellipse cx="80" cy="75" rx="48" ry="32" fill="url(#goatBody)" filter="url(#goatShadow)"/>
+      <!-- Neck -->
+      <rect x="108" y="58" width="16" height="28" rx="7" fill="#c0a878"/>
+      <!-- Head -->
+      <ellipse cx="128" cy="52" rx="20" ry="17" fill="url(#goatHead)"/>
+      <!-- Muzzle -->
+      <ellipse cx="142" cy="58" rx="10" ry="8" fill="#d4b890"/>
+      <!-- Nostril -->
+      <circle cx="140" cy="59" r="1.5" fill="#7a5a3a"/>
+      <circle cx="145" cy="59" r="1.5" fill="#7a5a3a"/>
+      <!-- Eye -->
+      <ellipse cx="131" cy="47" rx="3.5" ry="3" fill="#2a1a08"/>
+      <circle cx="130" cy="46.5" r="1" fill="rgba(255,255,255,0.5)"/>
+      <!-- Ear -->
+      <ellipse cx="112" cy="44" rx="6" ry="10" fill="#c8a870" transform="rotate(-20,112,44)"/>
+      <ellipse cx="112" cy="44" rx="3.5" ry="7" fill="#e8b890" transform="rotate(-20,112,44)"/>
+      <!-- Horns -->
+      <path d="M120 36 Q115 20 112 14 Q114 18 118 30" fill="url(#goatHorn)" stroke="#8a7055" stroke-width="0.5"/>
+      <path d="M126 34 Q124 18 123 11 Q126 16 127 30" fill="url(#goatHorn)" stroke="#8a7055" stroke-width="0.5"/>
+      <!-- Beard -->
+      <path d="M142 65 Q145 72 143 78 Q141 72 140 65" fill="#d8c8a8"/>
+      <!-- Tail -->
+      <path d="M32 70 Q20 60 22 75 Q25 68 35 72" fill="#d0c0a0" stroke="#b0987a" stroke-width="0.5"/>
+      <!-- Back legs -->
+      <rect x="38" y="100" width="10" height="30" rx="4" fill="url(#goatLeg)" class="leg-bl"/>
+      <rect x="52" y="100" width="10" height="30" rx="4" fill="url(#goatLeg)" class="leg-br"/>
+      <!-- Hoofs back -->
+      <ellipse cx="43" cy="130" rx="5.5" ry="3" fill="#3a2a18"/>
+      <ellipse cx="57" cy="130" rx="5.5" ry="3" fill="#3a2a18"/>
+      <!-- Front legs -->
+      <rect x="90" y="98" width="10" height="32" rx="4" fill="url(#goatLeg)" class="leg-fl"/>
+      <rect x="105" y="98" width="10" height="32" rx="4" fill="url(#goatLeg)" class="leg-fr"/>
+      <!-- Hoofs front -->
+      <ellipse cx="95" cy="130" rx="5.5" ry="3" fill="#3a2a18"/>
+      <ellipse cx="110" cy="130" rx="5.5" ry="3" fill="#3a2a18"/>
+      <!-- Fur texture lines -->
+      <path d="M60 60 Q65 55 70 60" stroke="#a89070" stroke-width="0.8" fill="none" opacity="0.5"/>
+      <path d="M72 58 Q77 53 82 58" stroke="#a89070" stroke-width="0.8" fill="none" opacity="0.5"/>
+      <path d="M60 70 Q65 65 68 70" stroke="#a89070" stroke-width="0.8" fill="none" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <!-- ====== COW / SAPI ====== -->
+  <div class="animal-wrap" id="animal-cow" data-index="1">
+    <svg width="200" height="155" viewBox="0 0 200 155" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="cowBody" cx="40%" cy="38%" r="62%">
+          <stop offset="0%" stop-color="#f5f0e8"/>
+          <stop offset="45%" stop-color="#e0d0b8"/>
+          <stop offset="100%" stop-color="#9a8870"/>
+        </radialGradient>
+        <radialGradient id="cowHead" cx="40%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#ede0cc"/>
+          <stop offset="60%" stop-color="#c8b090"/>
+          <stop offset="100%" stop-color="#8a6a50"/>
+        </radialGradient>
+        <filter id="cowShadow">
+          <feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="rgba(0,0,0,0.5)"/>
+        </filter>
+        <linearGradient id="cowLeg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#c0a888"/>
+          <stop offset="100%" stop-color="#6a5040"/>
+        </linearGradient>
+        <radialGradient id="cowSpot1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(80,60,40,0.6)"/>
+          <stop offset="100%" stop-color="rgba(80,60,40,0)"/>
+        </radialGradient>
+      </defs>
+      <!-- Body - large and bulky -->
+      <ellipse cx="96" cy="85" rx="65" ry="42" fill="url(#cowBody)" filter="url(#cowShadow)"/>
+      <!-- Cow spots -->
+      <ellipse cx="70" cy="78" rx="18" ry="12" fill="rgba(70,50,30,0.25)" transform="rotate(-15,70,78)"/>
+      <ellipse cx="100" cy="95" rx="14" ry="9" fill="rgba(70,50,30,0.2)" transform="rotate(10,100,95)"/>
+      <!-- Hump/shoulders -->
+      <ellipse cx="140" cy="70" rx="22" ry="18" fill="#e8d8c0"/>
+      <!-- Neck -->
+      <rect x="148" y="62" width="22" height="36" rx="10" fill="#d0b898"/>
+      <!-- Head -->
+      <ellipse cx="174" cy="60" rx="26" ry="22" fill="url(#cowHead)"/>
+      <!-- Wide muzzle -->
+      <ellipse cx="192" cy="68" rx="14" ry="11" fill="#d8c0a0"/>
+      <ellipse cx="192" cy="70" rx="10" ry="7" fill="#c8b090"/>
+      <!-- Nostrils -->
+      <circle cx="188" cy="70" r="2.2" fill="#7a5535"/>
+      <circle cx="196" cy="70" r="2.2" fill="#7a5535"/>
+      <!-- Eye -->
+      <ellipse cx="177" cy="53" rx="4.5" ry="4" fill="#2a1808"/>
+      <circle cx="175.5" cy="52" r="1.5" fill="rgba(255,255,255,0.5)"/>
+      <!-- Ear large -->
+      <ellipse cx="154" cy="47" rx="8" ry="14" fill="#d0b890" transform="rotate(-25,154,47)"/>
+      <ellipse cx="154" cy="47" rx="4.5" ry="9" fill="#e8c8a0" transform="rotate(-25,154,47)"/>
+      <!-- Horns -->
+      <path d="M163 42 Q158 25 155 17 Q160 24 165 38" fill="#c8b070" stroke="#9a8050" stroke-width="0.8"/>
+      <path d="M171 39 Q170 22 169 14 Q174 22 173 36" fill="#c8b070" stroke="#9a8050" stroke-width="0.8"/>
+      <!-- Tail -->
+      <path d="M32 82 Q14 70 18 88 Q22 75 36 84" fill="#e0d0b8" stroke="#c0a888" stroke-width="0.8"/>
+      <path d="M18 88 Q12 95 15 100 Q18 94 22 90" fill="#c8b090" stroke="#a09070" stroke-width="0.6"/>
+      <!-- Udder -->
+      <ellipse cx="90" cy="122" rx="14" ry="8" fill="#e8c8b0"/>
+      <!-- Legs - thick and sturdy -->
+      <rect x="38" y="118" width="14" height="32" rx="5" fill="url(#cowLeg)"/>
+      <rect x="57" y="118" width="14" height="32" rx="5" fill="url(#cowLeg)"/>
+      <rect x="116" y="116" width="14" height="34" rx="5" fill="url(#cowLeg)"/>
+      <rect x="136" y="116" width="14" height="34" rx="5" fill="url(#cowLeg)"/>
+      <!-- Hoofs -->
+      <ellipse cx="45" cy="150" rx="8" ry="4" fill="#3a2818"/>
+      <ellipse cx="64" cy="150" rx="8" ry="4" fill="#3a2818"/>
+      <ellipse cx="123" cy="150" rx="8" ry="4" fill="#3a2818"/>
+      <ellipse cx="143" cy="150" rx="8" ry="4" fill="#3a2818"/>
+      <!-- Hoof line detail -->
+      <line x1="45" y1="148" x2="45" y2="152" stroke="#5a3a20" stroke-width="1.5"/>
+      <line x1="64" y1="148" x2="64" y2="152" stroke="#5a3a20" stroke-width="1.5"/>
+      <line x1="123" y1="148" x2="123" y2="152" stroke="#5a3a20" stroke-width="1.5"/>
+      <line x1="143" y1="148" x2="143" y2="152" stroke="#5a3a20" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <!-- ====== CAMEL / ONTA ====== -->
+  <div class="animal-wrap" id="animal-camel" data-index="2">
+    <svg width="220" height="185" viewBox="0 0 220 185" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="camelBody" cx="45%" cy="38%" r="60%">
+          <stop offset="0%" stop-color="#e8c88a"/>
+          <stop offset="50%" stop-color="#c8a050"/>
+          <stop offset="100%" stop-color="#8a6020"/>
+        </radialGradient>
+        <radialGradient id="camelHead" cx="40%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#e0b870"/>
+          <stop offset="60%" stop-color="#b88840"/>
+          <stop offset="100%" stop-color="#7a5520"/>
+        </radialGradient>
+        <filter id="camelShadow">
+          <feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="rgba(0,0,0,0.55)"/>
+        </filter>
+        <linearGradient id="camelLeg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#c8a055"/>
+          <stop offset="100%" stop-color="#6a4018"/>
+        </linearGradient>
+        <linearGradient id="humpGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+          <stop offset="0%" stop-color="#d4a855"/>
+          <stop offset="100%" stop-color="#9a7030"/>
+        </linearGradient>
+      </defs>
+      <!-- Body - elongated camel shape -->
+      <ellipse cx="100" cy="105" rx="70" ry="40" fill="url(#camelBody)" filter="url(#camelShadow)"/>
+      <!-- Hump - distinctive camel feature -->
+      <ellipse cx="108" cy="72" rx="32" ry="30" fill="url(#humpGrad)"/>
+      <ellipse cx="108" cy="70" rx="28" ry="26" fill="#d0a850"/>
+      <!-- Neck - long and curved -->
+      <path d="M158 90 Q172 80 178 65 Q185 50 188 40" stroke="#c8a050" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M158 90 Q172 80 178 65 Q185 50 188 40" stroke="#d8b060" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <!-- Head - elongated camel face -->
+      <ellipse cx="192" cy="34" rx="26" ry="20" fill="url(#camelHead)" transform="rotate(-15,192,34)"/>
+      <!-- Long snout -->
+      <path d="M202 32 Q218 35 220 42 Q215 48 205 46 Q200 40 202 32" fill="#d4a860"/>
+      <!-- Cleft upper lip -->
+      <path d="M210 43 Q214 46 218 43" stroke="#9a6a30" stroke-width="1.5" fill="none"/>
+      <path d="M210 43 Q211 47 213 43" fill="#b87840"/>
+      <!-- Nostrils -->
+      <ellipse cx="215" cy="41" rx="2.5" ry="1.5" fill="#7a4820" transform="rotate(-10,215,41)"/>
+      <ellipse cx="210" cy="43" rx="2" ry="1.5" fill="#7a4820" transform="rotate(-10,210,43)"/>
+      <!-- Eye - dark almond shape -->
+      <ellipse cx="192" cy="26" rx="4.5" ry="3.5" fill="#2a1808" transform="rotate(-15,192,26)"/>
+      <ellipse cx="191" cy="25" rx="2" ry="1.5" fill="rgba(255,255,255,0.45)" transform="rotate(-15,191,25)"/>
+      <!-- Long eyelashes -->
+      <line x1="190" y1="22" x2="188" y2="18" stroke="#5a3010" stroke-width="1" transform="rotate(-15,190,22)"/>
+      <line x1="193" y1="21" x2="192" y2="17" stroke="#5a3010" stroke-width="1" transform="rotate(-15,193,21)"/>
+      <line x1="196" y1="22" x2="196" y2="18" stroke="#5a3010" stroke-width="1" transform="rotate(-15,196,22)"/>
+      <!-- Ear -->
+      <ellipse cx="181" cy="18" rx="6" ry="10" fill="#c8a050" transform="rotate(-30,181,18)"/>
+      <ellipse cx="181" cy="18" rx="3.5" ry="6.5" fill="#d8b870" transform="rotate(-30,181,18)"/>
+      <!-- Tail -->
+      <path d="M32 100 Q16 88 20 105 Q24 92 36 102" fill="#c8a050" stroke="#a08030" stroke-width="0.8"/>
+      <path d="M20 105 Q14 115 18 122 Q22 114 26 108" fill="#b89040" stroke="#907020" stroke-width="0.6"/>
+      <!-- Tuft at tail -->
+      <path d="M18 122 Q14 128 16 133 M18 122 Q20 130 22 134 M18 122 Q22 126 25 130" stroke="#c8a060" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- Long legs - camel distinctive feature -->
+      <!-- Back legs -->
+      <line x1="46" y1="138" x2="44" y2="178" stroke="#b89040" stroke-width="12" stroke-linecap="round"/>
+      <line x1="46" y1="138" x2="44" y2="178" stroke="#d0a850" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+      <!-- Knee joint back left -->
+      <ellipse cx="44.5" cy="158" rx="7" ry="6" fill="#b08030"/>
+      <line x1="64" y1="138" x2="68" y2="178" stroke="#b89040" stroke-width="12" stroke-linecap="round"/>
+      <line x1="64" y1="138" x2="68" y2="178" stroke="#d0a850" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+      <ellipse cx="65" cy="158" rx="7" ry="6" fill="#b08030"/>
+      <!-- Front legs -->
+      <line x1="132" y1="135" x2="128" y2="178" stroke="#b89040" stroke-width="12" stroke-linecap="round"/>
+      <line x1="132" y1="135" x2="128" y2="178" stroke="#d0a850" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+      <ellipse cx="130" cy="155" rx="7" ry="6" fill="#b08030"/>
+      <line x1="152" y1="135" x2="156" y2="178" stroke="#b89040" stroke-width="12" stroke-linecap="round"/>
+      <line x1="152" y1="135" x2="156" y2="178" stroke="#d0a850" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+      <ellipse cx="153" cy="155" rx="7" ry="6" fill="#b08030"/>
+      <!-- Camel feet (wide padded) -->
+      <ellipse cx="44" cy="180" rx="12" ry="5" fill="#7a5020"/>
+      <ellipse cx="68" cy="180" rx="12" ry="5" fill="#7a5020"/>
+      <ellipse cx="128" cy="180" rx="12" ry="5" fill="#7a5020"/>
+      <ellipse cx="156" cy="180" rx="12" ry="5" fill="#7a5020"/>
+      <!-- Fur texture on body -->
+      <path d="M75 90 Q80 84 85 90" stroke="#a07830" stroke-width="0.9" fill="none" opacity="0.5"/>
+      <path d="M90 87 Q95 81 100 87" stroke="#a07830" stroke-width="0.9" fill="none" opacity="0.5"/>
+      <path d="M75 100 Q80 94 85 100" stroke="#a07830" stroke-width="0.9" fill="none" opacity="0.4"/>
+      <!-- Hump texture -->
+      <path d="M90 65 Q100 55 115 62" stroke="#b89040" stroke-width="1" fill="none" opacity="0.6"/>
+      <path d="M88 75 Q100 65 118 72" stroke="#b89040" stroke-width="1" fill="none" opacity="0.5"/>
+    </svg>
+  </div>
+
+</div>
+
+<!-- Hero foreground -->
+<main id="hero">
+  <p class="arabic-text">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+  <p class="tagline-sm">Idul Adha 1447 Hijriyah</p>
+  <div class="gold-divider"></div>
+  <h1 class="main-title">Selamat Hari Raya<br>Idul Adha</h1>
+  <p class="subtitle-year">1447 H</p>
+  <div class="message-box">
+    <p>
+      Semoga di hari yang mulia ini, segala ibadah dan pengorbanan kita
+      diterima oleh <span class="highlight">Allah SWT</span>.
+      Semoga semangat keikhlasan Nabi Ibrahim 'alaihissalam
+      senantiasa menginspirasi kita untuk berqurban dengan penuh
+      ketulusan dan keimanan.
+    </p>
+    <br/>
+    <p>
+      <span class="highlight">تَقَبَّلَ اللهُ مِنَّا وَمِنْكُمْ</span><br/>
+      <em>Taqabbalallahu minnaa wa minkum</em>
+    </p>
+  </div>
+  <p class="footer-caption">✦ &nbsp; Selamat Berqurban &nbsp; ✦</p>
+</main>
+
+<script>
+/* ================================================================
+   STAR GENERATOR
+================================================================ */
+(function generateStars() {
+  const layer = document.getElementById('stars-layer');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --dur:${(Math.random()*3+2).toFixed(1)}s;
+      --delay:-${(Math.random()*4).toFixed(1)}s;
+    `;
+    layer.appendChild(s);
+  }
+})();
+
+/* ================================================================
+   DUST PARTICLE SYSTEM
+================================================================ */
+const dustCanvas = document.getElementById('dust-canvas');
+const ctx = dustCanvas.getContext('2d');
+let dustParticles = [];
+
+function resizeDustCanvas() {
+  dustCanvas.width  = window.innerWidth;
+  dustCanvas.height = window.innerHeight;
+}
+resizeDustCanvas();
+window.addEventListener('resize', resizeDustCanvas);
+
+function spawnDust(x, y, count = 6) {
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 1.5 + 0.5;
+    dustParticles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 0.8,
+      radius: Math.random() * 5 + 3,
+      alpha: 0.7 + Math.random() * 0.3,
+      decay: 0.012 + Math.random() * 0.018,
+      grow: Math.random() * 0.3 + 0.1,
+    });
+  }
+}
+
+function updateDust() {
+  ctx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+  dustParticles = dustParticles.filter(p => p.alpha > 0);
+  for (const p of dustParticles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.03;        // slight gravity
+    p.radius += p.grow;
+    p.alpha -= p.decay;
+    if (p.alpha <= 0) continue;
+    ctx.save();
+    ctx.globalAlpha = p.alpha;
+    const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+    grad.addColorStop(0, 'rgba(200,190,160,0.9)');
+    grad.addColorStop(0.5, 'rgba(160,150,120,0.5)');
+    grad.addColorStop(1, 'rgba(140,130,100,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+/* ================================================================
+   ANIMAL ROAMER SYSTEM
+================================================================ */
+const FLEE_RADIUS    = 180;
+const FLEE_SPEED     = 5.5;
+const WANDER_SPEED   = 0.55;
+const FLEE_DURATION  = 1800; // ms after cursor leaves range, animal calms
+
+const animalDefs = [
+  { id: 'animal-goat',  w: 160, h: 140 },
+  { id: 'animal-cow',   w: 200, h: 155 },
+  { id: 'animal-camel', w: 220, h: 185 },
+];
+
+const animals = animalDefs.map((def, i) => {
+  const el = document.getElementById(def.id);
+  const margin = 60;
+  return {
+    el,
+    w: def.w,
+    h: def.h,
+    x: margin + Math.random() * (window.innerWidth  - def.w - margin * 2),
+    y: margin + Math.random() * (window.innerHeight - def.h - margin * 2),
+    vx: (Math.random() - 0.5) * WANDER_SPEED * 2,
+    vy: (Math.random() - 0.5) * WANDER_SPEED * 2,
+    angle: 0,          // direction facing
+    flipped: false,
+    fleeing: false,
+    fleeTimer: 0,
+    wanderTimer: Math.random() * 200,
+    dustTimer: 0,
+  };
+});
+
+let mouseX = -9999, mouseY = -9999;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+document.addEventListener('touchmove', e => {
+  const t = e.touches[0];
+  mouseX = t.clientX;
+  mouseY = t.clientY;
+}, { passive: true });
+document.addEventListener('touchend', () => {
+  mouseX = -9999;
+  mouseY = -9999;
+});
+
+function getAnimalCenter(a) {
+  return { cx: a.x + a.w / 2, cy: a.y + a.h / 2 };
+}
+
+function applyTransform(a) {
+  const scale = a.fleeing ? 1.06 : 1.0;
+  const flip  = a.flipped ? 'scaleX(-1)' : '';
+  a.el.style.transform = `translate(${a.x}px, ${a.y}px) ${flip} scale(${scale})`;
+  a.el.classList.toggle('fleeing', a.fleeing);
+}
+
+let lastTime = 0;
+
+function loop(ts) {
+  const dt = Math.min(ts - lastTime, 50); // cap at 50ms
+  lastTime = ts;
+
+  const W = window.innerWidth;
+  const H = window.innerHeight;
+
+  for (const a of animals) {
+    const { cx, cy } = getAnimalCenter(a);
+    const dx = mouseX - cx;
+    const dy = mouseY - cy;
+    const dist = Math.hypot(dx, dy);
+
+    // --- FLEE LOGIC ---
+    if (dist < FLEE_RADIUS) {
+      a.fleeing = true;
+      a.fleeTimer = FLEE_DURATION;
+      const len = dist || 1;
+      const nx = -dx / len;
+      const ny = -dy / len;
+      a.vx += nx * 0.8;
+      a.vy += ny * 0.8;
+      // clamp to flee speed
+      const spd = Math.hypot(a.vx, a.vy);
+      if (spd > FLEE_SPEED) {
+        a.vx = (a.vx / spd) * FLEE_SPEED;
+        a.vy = (a.vy / spd) * FLEE_SPEED;
+      }
+      // spawn dust at feet
+      a.dustTimer -= dt;
+      if (a.dustTimer <= 0) {
+        spawnDust(cx + (Math.random()-0.5)*30, cy + a.h/2 - 10, 4);
+        a.dustTimer = 80;
+      }
+    } else {
+      // calm down after fleeing
+      if (a.fleeTimer > 0) {
+        a.fleeTimer -= dt;
+        if (a.fleeTimer <= 0) {
+          a.fleeing = false;
+          a.dustTimer = 0;
+        }
+      }
+      // wander: change direction occasionally
+      a.wanderTimer -= dt;
+      if (a.wanderTimer <= 0) {
+        a.wanderTimer = 1200 + Math.random() * 2000;
+        const angle = Math.random() * Math.PI * 2;
+        a.vx = Math.cos(angle) * WANDER_SPEED;
+        a.vy = Math.sin(angle) * WANDER_SPEED;
+      }
+      // decelerate toward wander speed
+      const spd = Math.hypot(a.vx, a.vy);
+      if (spd > WANDER_SPEED) {
+        a.vx *= 0.96;
+        a.vy *= 0.96;
+      }
+    }
+
+    // --- FLOAT IDLE EFFECT ---
+    const floatY = Math.sin(ts * 0.001 + a.w) * (a.fleeing ? 0.5 : 1.5);
+
+    // --- MOVE ---
+    a.x += a.vx;
+    a.y += a.vy + floatY * 0.04;
+
+    // --- FLIP ---
+    if (Math.abs(a.vx) > 0.05) {
+      a.flipped = a.vx < 0;
+    }
+
+    // --- BOUNDARY BOUNCE ---
+    const pad = 10;
+    if (a.x < pad)          { a.x = pad;          a.vx = Math.abs(a.vx); }
+    if (a.x > W - a.w - pad){ a.x = W - a.w - pad; a.vx = -Math.abs(a.vx); }
+    if (a.y < pad)           { a.y = pad;           a.vy = Math.abs(a.vy); }
+    if (a.y > H - a.h - pad){ a.y = H - a.h - pad; a.vy = -Math.abs(a.vy); }
+
+    applyTransform(a);
+  }
+
+  updateDust();
+  requestAnimationFrame(loop);
+}
+
+// Initial placement
+animals.forEach(a => applyTransform(a));
+requestAnimationFrame(ts => { lastTime = ts; loop(ts); });
+</script>
+</body>
+</html>

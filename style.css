@@ -1,0 +1,580 @@
+/* ============================================
+   IDUL ADHA 1447 H — CINEMATIC GREETING
+   style.css — Full Rewrite
+   ============================================ */
+
+/* ── Design Tokens ── */
+:root {
+  --emerald: #0A4D28;
+  --emerald-dark: #063318;
+  --emerald-deep: #04200F;
+  --emerald-light: #12793D;
+
+  --gold: #D4AF37;
+  --gold-dark: #B8941E;
+  --gold-light: #E8CD6B;
+  --gold-glow: rgba(212,175,55,0.25);
+  --gold-shimmer: rgba(212,175,55,0.08);
+
+  --beige: #F9F6F0;
+  --beige-dark: #D9CFC0;
+  --white: #FFFFFF;
+
+  --glass-bg: rgba(255,255,255,0.07);
+  --glass-bg-strong: rgba(255,255,255,0.12);
+  --glass-border: rgba(212,175,55,0.18);
+
+  --ease: cubic-bezier(0.4,0,0.2,1);
+  --ease-bounce: cubic-bezier(0.34,1.56,0.64,1);
+  --ease-out: cubic-bezier(0,0,0.2,1);
+
+  --font-ar: 'Amiri', serif;
+  --font: 'Poppins', sans-serif;
+
+  --radius: 16px;
+  --radius-xl: 24px;
+}
+
+/* ── Reset ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);
+  background:linear-gradient(170deg,var(--emerald-deep) 0%,var(--emerald-dark) 30%,var(--emerald) 60%,var(--emerald-dark) 100%);
+  color:var(--beige);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── Particle Canvas ── */
+#particleCanvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  z-index:1;pointer-events:none;
+}
+
+/* ── Islamic Pattern ── */
+.islamic-pattern {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 2; pointer-events: none;
+}
+
+/* ══════════════════════════════
+   HERO SECTION
+   ══════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 80px 20px 50px;
+  z-index: 10;
+  overflow: hidden;
+}
+
+/* Mosque background */
+.mosque-bg {
+  position: absolute; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%; max-width: 1000px;
+  opacity: 0.08; pointer-events: none;
+}
+.mosque-bg svg { width: 100%; height: auto; }
+
+/* ═══ HERO TEXT ═══ */
+.hero-content {
+  position: relative; z-index: 20;
+  max-width: 760px;
+  padding: 0 12px;
+  margin-top: 20px;
+}
+
+.hero-bismillah {
+  font-family: var(--font-ar); font-size: clamp(1.4rem, 4.5vw, 2.4rem);
+  opacity: 0; letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.hero-heading { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; }
+
+.hero-line { display: block; opacity: 0; transform: translateY(40px); }
+.hero-line-1 {
+  font-family: var(--font); font-size: clamp(0.9rem, 3vw, 1.5rem);
+  font-weight: 500; letter-spacing: clamp(4px, 1.2vw, 12px);
+  text-transform: uppercase; color: var(--beige); opacity: 0;
+  margin-bottom: 8px;
+}
+.hero-line-2 {
+  font-family: var(--font-ar); font-size: clamp(3.2rem, 11vw, 7.2rem);
+  font-weight: 700; line-height: 1;
+  opacity: 0;
+}
+.hero-year {
+  display: inline-block; opacity: 0; transform: scale(0);
+  font-family: var(--font); font-size: clamp(1.1rem, 3.2vw, 1.8rem); font-weight: 700;
+  color: var(--emerald-dark);
+  background: linear-gradient(135deg, #FFEFA6, var(--gold), #AA8010);
+  padding: 8px 36px; border-radius: 40px; margin-top: 22px;
+  box-shadow: 0 6px 30px rgba(212,175,55,0.45), 0 0 15px rgba(212,175,55,0.2);
+}
+
+/* Premium Metallic & Glowing Gold Text */
+.gold-text-metallic {
+  background: linear-gradient(
+    to bottom,
+    #FFFFFF 0%,
+    #FFF4CC 22%,
+    #D4AF37 45%,
+    #AA8010 75%,
+    #E8CD6B 90%,
+    #FFF8D9 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.7))
+          drop-shadow(0 0 25px rgba(212, 175, 55, 0.45));
+}
+
+.hero-ayat {
+  font-family: var(--font-ar); font-size: clamp(0.9rem, 2.6vw, 1.25rem);
+  font-style: italic; color: var(--beige); opacity: 0;
+  line-height: 2; margin-bottom: 20px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.hero-ayat-ref {
+  display: block; font-size: 0.8rem; opacity: 0.5;
+  font-style: normal; font-family: var(--font); margin-top: 6px;
+}
+.hero-doa {
+  font-size: clamp(0.85rem, 2.2vw, 1.05rem); line-height: 1.85;
+  color: var(--beige); opacity: 0; margin-bottom: 35px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.hero-doa strong { color: #FFF2A3; font-weight: 600; text-shadow: 0 0 8px rgba(255,242,163,0.3); }
+
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 16px 36px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  color: var(--emerald-dark); font-weight: 700; font-size: 0.95rem;
+  border-radius: 40px; text-decoration: none;
+  box-shadow: 0 6px 30px rgba(212,175,55,0.4);
+  transition: all 0.4s var(--ease); opacity: 0;
+  min-height: 52px;
+}
+.hero-cta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 45px rgba(212,175,55,0.6);
+}
+.hero-cta svg {
+  animation: bounceArrow 2s var(--ease) infinite;
+}
+@keyframes bounceArrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* ═══ ENTRANCE ANIMATIONS ═══ */
+.anim-fade { animation: fadeIn 1.2s var(--ease) forwards; animation-delay: var(--delay, 0s); }
+.anim-slide-up { animation: slideUp 1.2s var(--ease) forwards; animation-delay: var(--delay, 0s); }
+.anim-scale-in { animation: scaleIn 1s var(--ease-bounce) forwards; animation-delay: var(--delay, 0s); }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+
+/* ═══════════════════════════════
+   3D ANIMATED ANIMALS STAGE
+   ═══════════════════════════════ */
+/* ═══════════════════════════════
+   BACKGROUND ROAMING ANIMALS
+   ═══════════════════════════════ */
+.animal-roamer {
+  position: fixed;
+  z-index: 3;
+  pointer-events: none; /* Clicks pass through */
+  width: clamp(110px, 14vw, 170px);
+  height: auto;
+  opacity: 0.5; /* subtle background roamer */
+  transition: opacity 0.4s ease, filter 0.4s ease;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* Slightly more visible when fleeing */
+.animal-roamer.fleeing {
+  opacity: 0.8;
+}
+
+.animal-3d-wrap {
+  transform-style: preserve-3d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.5s var(--ease);
+}
+
+.animal-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25));
+}
+
+.animal-camel {
+  width: clamp(140px, 18vw, 210px); /* Onta is larger */
+}
+
+/* ── Goat Animations ── */
+.animal-goat .animal-3d-wrap {
+  animation: goatFloatSway 6s ease-in-out infinite;
+}
+@keyframes goatFloatSway {
+  0%, 100% { transform: translateY(0) rotateY(-15deg) rotateX(3deg); }
+  50% { transform: translateY(-12px) rotateY(-5deg) rotateX(-1deg); }
+}
+
+/* Goat leg swing - Normal */
+.animal-goat .goat-leg-fl { transform-origin: 66px 145px; animation: legSwingA 1.3s ease-in-out infinite; }
+.animal-goat .goat-leg-fr { transform-origin: 76px 148px; animation: legSwingB 1.3s ease-in-out infinite; }
+.animal-goat .goat-leg-bl { transform-origin: 122px 145px; animation: legSwingB 1.3s ease-in-out infinite; }
+.animal-goat .goat-leg-br { transform-origin: 112px 148px; animation: legSwingA 1.3s ease-in-out infinite; }
+
+/* Goat components */
+.animal-goat .goat-tail { animation: tailWag 0.8s ease-in-out infinite alternate; }
+.animal-goat .goat-beard { animation: beardSway 2.2s ease-in-out infinite alternate; }
+
+/* ── Camel (Onta) Animations ── */
+.animal-camel .animal-3d-wrap {
+  animation: camelFloatSway 7.2s ease-in-out infinite;
+}
+@keyframes camelFloatSway {
+  0%, 100% { transform: translateY(0) rotateY(0deg) rotateX(5deg); }
+  50% { transform: translateY(-16px) rotateY(6deg) rotateX(2deg); }
+}
+
+/* Camel leg walk cycle - Normal */
+.animal-camel .camel-leg-fl { transform-origin: 85px 160px; animation: legSwingA 1.8s ease-in-out infinite; }
+.animal-camel .camel-leg-fr { transform-origin: 96px 170px; animation: legSwingB 1.8s ease-in-out infinite; }
+.animal-camel .camel-leg-bl { transform-origin: 165px 160px; animation: legSwingB 1.8s ease-in-out infinite; }
+.animal-camel .camel-leg-br { transform-origin: 152px 170px; animation: legSwingA 1.8s ease-in-out infinite; }
+
+.animal-camel .camel-tail { animation: tailWag 1s ease-in-out infinite alternate; }
+
+/* ── Cow (Sapi) Animations ── */
+.animal-cow .animal-3d-wrap {
+  animation: cowFloatSway 8.4s ease-in-out infinite;
+}
+@keyframes cowFloatSway {
+  0%, 100% { transform: translateY(0) rotateY(15deg) rotateX(3deg); }
+  50% { transform: translateY(-10px) rotateY(5deg) rotateX(-1deg); }
+}
+
+/* Cow leg swing - Normal */
+.animal-cow .cow-leg-fl { transform-origin: 75px 142px; animation: legSwingA 1.5s ease-in-out infinite; }
+.animal-cow .cow-leg-fr { transform-origin: 88px 145px; animation: legSwingB 1.5s ease-in-out infinite; }
+.animal-cow .cow-leg-bl { transform-origin: 135px 142px; animation: legSwingB 1.5s ease-in-out infinite; }
+.animal-cow .cow-leg-br { transform-origin: 120px 145px; animation: legSwingA 1.5s ease-in-out infinite; }
+
+.animal-cow .cow-tail { animation: cowTailSwish 1.6s ease-in-out infinite alternate; }
+
+/* ── Fleeing Leg & Tail swing speed up (Running!) ── */
+.animal-roamer.fleeing .goat-leg-fl,
+.animal-roamer.fleeing .goat-leg-br,
+.animal-roamer.fleeing .cow-leg-fl,
+.animal-roamer.fleeing .cow-leg-br {
+  animation: legSwingA 0.38s linear infinite !important;
+}
+.animal-roamer.fleeing .goat-leg-fr,
+.animal-roamer.fleeing .goat-leg-bl,
+.animal-roamer.fleeing .cow-leg-fr,
+.animal-roamer.fleeing .cow-leg-bl {
+  animation: legSwingB 0.38s linear infinite !important;
+}
+.animal-roamer.fleeing .camel-leg-fl,
+.animal-roamer.fleeing .camel-leg-br {
+  animation: legSwingA 0.48s linear infinite !important;
+}
+.animal-roamer.fleeing .camel-leg-fr,
+.animal-roamer.fleeing .camel-leg-bl {
+  animation: legSwingB 0.48s linear infinite !important;
+}
+.animal-roamer.fleeing .goat-tail,
+.animal-roamer.fleeing .camel-tail {
+  animation: tailWag 0.25s linear infinite alternate !important;
+}
+.animal-roamer.fleeing .cow-tail {
+  animation: cowTailSwish 0.35s linear infinite alternate !important;
+}
+
+/* Shared swing keyframes */
+@keyframes legSwingA {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(10deg); }
+  75% { transform: rotate(-10deg); }
+}
+@keyframes legSwingB {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+@keyframes tailWag {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(15deg); }
+}
+@keyframes cowTailSwish {
+  from { transform: rotate(-15deg); }
+  to { transform: rotate(20deg); }
+}
+@keyframes beardSway {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+/* Animal shadow pulse */
+.animal-shadow {
+  animation: shadowPulse 4.5s ease-in-out infinite;
+}
+@keyframes shadowPulse {
+  0%, 100% { rx: 65; opacity: 0.22; }
+  50% { rx: 50; opacity: 0.12; }
+}
+
+/* ═══ FLOATING DECORATIONS ═══ */
+.floating-decor{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:5;
+}
+.float-item{position:absolute;will-change:transform}
+
+.float-ketupat-1{
+  width:45px;top:12%;left:6%;
+  animation:floatA 7s ease-in-out infinite;
+}
+.float-ketupat-2{
+  width:30px;top:60%;right:8%;
+  animation:floatB 9s ease-in-out infinite;
+}
+.float-star-1{
+  width:24px;top:18%;right:12%;
+  animation:floatStar 5s ease-in-out infinite;
+}
+.float-star-2{
+  width:18px;bottom:25%;left:15%;
+  animation:floatStar 7s ease-in-out infinite 1s;
+}
+.float-crescent{
+  width:35px;bottom:30%;right:18%;
+  animation:floatA 10s ease-in-out infinite 2s;
+}
+.float-item svg{width:100%;height:100%}
+
+@keyframes floatA{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  33%{transform:translateY(-20px) rotate(8deg)}
+  66%{transform:translateY(-10px) rotate(-5deg)}
+}
+@keyframes floatB{
+  0%,100%{transform:translateY(0) rotate(0deg) scale(1)}
+  50%{transform:translateY(-25px) rotate(-10deg) scale(1.1)}
+}
+@keyframes floatStar{
+  0%,100%{transform:translateY(0) rotate(0deg) scale(1)}
+  50%{transform:translateY(-12px) rotate(180deg) scale(1.15)}
+}
+
+/* ══════════════════════════════
+   MAKNA QURBAN SECTION
+   ══════════════════════════════ */
+.makna-section{
+  position:relative;z-index:10;
+  padding:80px 20px 60px;
+  background:linear-gradient(180deg,transparent 0%,rgba(4,32,15,0.5) 10%,rgba(4,32,15,0.7) 100%);
+}
+.makna-container{
+  max-width:1100px;margin:0 auto;
+}
+
+/* Header */
+.makna-header{text-align:center;margin-bottom:50px}
+
+.makna-icon-line{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  margin-bottom:18px;
+}
+.line-deco{
+  width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0.4;
+}
+.crescent-icon{width:36px;height:36px}
+
+.makna-title{
+  font-family:var(--font);font-size:clamp(1.3rem,4vw,2.2rem);
+  font-weight:700;color:var(--gold);margin-bottom:14px;
+  line-height:1.3;
+}
+.makna-subtitle{
+  font-size:clamp(0.8rem,2.2vw,1rem);
+  color:var(--beige);opacity:0.6;
+  max-width:620px;margin:0 auto;line-height:1.7;
+}
+
+/* ═══ GLASS CARDS ═══ */
+.makna-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+  margin-bottom:60px;
+}
+
+.glass-card{
+  position:relative;
+  background:var(--glass-bg);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  padding:28px 24px;
+  overflow:hidden;
+  transition:all 0.5s var(--ease);
+  /* Scroll reveal - initially hidden */
+  opacity:0;transform:translateY(40px);
+}
+.glass-card.revealed{
+  opacity:1;transform:translateY(0);
+}
+
+.glass-card-glow{
+  position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle,var(--gold-glow) 0%,transparent 55%);
+  opacity:0;transition:opacity 0.5s var(--ease);
+  pointer-events:none;
+}
+.glass-card:hover .glass-card-glow{opacity:1}
+
+.glass-card:hover{
+  border-color:rgba(212,175,55,0.4);
+  box-shadow:0 8px 40px rgba(212,175,55,0.15);
+  transform:translateY(-6px) !important;
+}
+
+.glass-card-icon{
+  font-size:2.2rem;margin-bottom:12px;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+}
+
+.glass-card h3{
+  font-family:var(--font);font-size:1.1rem;font-weight:600;
+  color:var(--gold);margin-bottom:10px;
+}
+
+.glass-card p{
+  font-size:0.88rem;line-height:1.75;
+  color:var(--beige);opacity:0.72;
+}
+.glass-card em{
+  color:var(--gold-light);font-style:italic;opacity:0.85;
+}
+
+/* ═══ CLOSING ═══ */
+.makna-closing{
+  text-align:center;
+  padding:40px 20px;
+  background:var(--glass-bg);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-xl);
+}
+
+.closing-ornament{
+  width:160px;margin:0 auto 18px;
+}
+.closing-ornament svg{width:100%;height:auto}
+
+.closing-arabic{
+  font-family:var(--font-ar);
+  font-size:clamp(1.4rem,4vw,2.2rem);
+  color:var(--gold);margin-bottom:14px;
+  text-shadow:0 2px 15px rgba(212,175,55,0.3);
+}
+.closing-text{
+  font-size:clamp(0.8rem,2vw,0.95rem);
+  color:var(--beige);opacity:0.65;line-height:1.7;
+  margin-bottom:6px;
+}
+
+/* ═══ FOOTER ═══ */
+.site-footer{
+  position:relative;z-index:10;
+  text-align:center;
+  padding:30px 20px;
+  font-family:var(--font-ar);
+  font-size:0.82rem;
+  color:var(--beige);opacity:0.35;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE — MOBILE (≤ 500px)
+   ══════════════════════════════ */
+@media(max-width:500px){
+  .animal-roamer {
+    width: clamp(75px, 15vw, 100px);
+    opacity: 0.4; /* even more subtle on small mobiles */
+  }
+  .animal-camel {
+    width: clamp(95px, 20vw, 130px);
+  }
+}
+
+/* ══════════════════════════════
+   RESPONSIVE — TABLET (≥ 768px)
+   ══════════════════════════════ */
+@media(min-width:768px){
+  .hero{padding:100px 40px 80px}
+  .makna-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+  }
+  .makna-section{padding:100px 40px 80px}
+}
+
+/* ══════════════════════════════
+   RESPONSIVE — DESKTOP (≥ 1024px)
+   ══════════════════════════════ */
+@media(min-width:1024px){
+  .hero{padding:120px 60px}
+  .makna-grid{
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .mosque-bg{max-width:1200px;opacity:0.12}
+  .line-deco{width:100px}
+}
+
+/* ══════════════════════════════
+   RESPONSIVE — LARGE (≥ 1400px)
+   ══════════════════════════════ */
+@media(min-width:1400px){
+  .hero-content{max-width:780px}
+  .makna-container{max-width:1200px}
+}
+
+/* ═══ REDUCED MOTION ═══ */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:0.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:0.01ms!important;
+  }
+  .floating-decor,.islamic-pattern{display:none}
+}
+
+/* ═══ PRINT ═══ */
+@media print{
+  #particleCanvas,.floating-decor,.islamic-pattern,.mosque-bg,.animals-stage{display:none!important}
+  body{background:#fff;color:#000}
+  .hero,.makna-section{padding:20px}
+  .glass-card{opacity:1!important;transform:none!important;border:1px solid #ccc;backdrop-filter:none}
+}
